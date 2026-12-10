@@ -1,0 +1,14 @@
+@use 'base/mixins' as m;
+
+.auth{
+    @include m.contenedor;
+}
+
+.auth__texto{
+    font-size: 2rem;
+}
+
+[class$="__heading"]{
+    @include m.nombre-pagina;
+}
+
