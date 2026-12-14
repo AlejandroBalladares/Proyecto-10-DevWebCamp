@@ -1,3 +1,8 @@
+<?php
+        /** @var string $titulo 
+         *  @var string $contenido 
+        */
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
