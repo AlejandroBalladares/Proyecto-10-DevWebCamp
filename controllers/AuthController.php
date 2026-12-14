@@ -20,6 +20,7 @@ class AuthController {
             if(empty($alertas)) {
                 // Verificar quel el usuario exista
                 $usuario = Usuario::where('email', $usuario->email);
+                /** @var Usuario $usuario */
                 if(!$usuario || !$usuario->confirmado ) {
                     Usuario::setAlerta('error', 'El Usuario No Existe o no esta confirmado');
                 } else {
@@ -34,6 +35,12 @@ class AuthController {
                         $_SESSION['email'] = $usuario->email;
                         $_SESSION['admin'] = $usuario->admin ?? null;
                         
+                        if($usuario->admin){
+                            header('Location: /admin/dashboard');
+                        }
+                        else{
+                            header('Location: /finalizar-registro');
+                        }
                     } else {
                         Usuario::setAlerta('error', 'Password Incorrecto');
                     }
@@ -118,7 +125,7 @@ class AuthController {
             if(empty($alertas)) {
                 // Buscar el usuario
                 $usuario = Usuario::where('email', $usuario->email);
-
+                /** @var Usuario $usuario */
                 if($usuario && $usuario->confirmado) {
 
                     // Generar un nuevo token
@@ -171,7 +178,7 @@ class AuthController {
 
 
         if($_SERVER['REQUEST_METHOD'] === 'POST') {
-
+            /** @var Usuario $usuario */
             // Añadir el nuevo password
             $usuario->sincronizar($_POST);
 
@@ -190,7 +197,7 @@ class AuthController {
 
                 // Redireccionar
                 if($resultado) {
-                    header('Location: /');
+                    header('Location: /login');
                 }
             }
         }
@@ -225,6 +232,7 @@ class AuthController {
             // No se encontró un usuario con ese token
             Usuario::setAlerta('error', 'Token No Válido');
         } else {
+            /** @var Usuario $usuario */
             // Confirmar la cuenta
             $usuario->confirmado = 1;
             $usuario->token = '';
