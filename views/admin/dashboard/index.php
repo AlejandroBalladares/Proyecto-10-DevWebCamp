@@ -1,1 +1,3 @@
-<h1>Titulo</h1>
+<?php /** @var string $titulo*/ ; ?>
+
+<h2 class="dashboard__heading"> <?php echo $titulo; ?> </h2>
