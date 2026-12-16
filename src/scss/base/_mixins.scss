@@ -58,6 +58,11 @@
     margin: 0 auto;
 }
 
+@mixin contenedor-md{
+    width: min(95%, 80rem);
+    margin: 0 auto;
+}
+
 @mixin headings{
     font-family: v.$fuente-principal;
     font-weight: v.$blanco;
@@ -140,6 +145,10 @@
     &:hover{
         color: v.$azul;
         cursor: pointer;
-    }
-        
+    } 
+}
+
+@mixin sombra{
+    //box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px ;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
 }
